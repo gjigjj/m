@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>26 سبتمبر – يوم الوحدة اليمنية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ========== الخط & الألوان ========== */
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    :root {
+      --red: #C2002F;
+      --black: #000000;
+      --white: #FFFFFF;
+      --gold: #D4AF37;
+      --dark-red: #8B0000;
+    }
+
+    /* ========== إعادة الضبط العام ========== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family: 'Cairo', sans-serif;
+      color:var(--white);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      overflow-x:hidden;
+    }
+
+    /* ========== خلفية الفيديو ========== */
+    .video-back{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-2;
+    }
+
+    /* طبقة شفافة لتباين النصوص */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:-1;
+    }
+
+    /* ========== المحتوى الرئيسي ========== */
+    main{
+      width:90%;
+      max-width:1200px;
+      text-align:center;
+      padding:2rem 0;
+      position:relative;
+      z-index:1;
+    }
+    header h2{
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight:900;
+      color:var(--gold);
+      text-shadow:0 0 15px var(--red);
+      margin-bottom:.5rem;
+    }
+    header p{
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    /* أيقونة الوحدة */
+    .unity-icon{
+      font-size:4rem;
+      color:var(--gold);
+      margin:1rem 0;
+      animation:rotate 6s linear infinite;
+    }
+    @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    /* خريطة اليمن */
+    .map-container{
+      position:relative;
+      margin:2rem auto;
+      max-width:600px;
+    }
+    .map-container svg{
+      width:100%;
+      height:auto;
+      filter:drop-shadow(0 0 15px var(--gold));
+    }
+    .map-container path{
+      fill:var(--red);
+      stroke:var(--gold);
+      stroke-width:2;
+      cursor:pointer;
+      transition:fill .3s;
+    }
+    .map-container path:hover{fill:var(--gold)}
+
+    /* زر الدخول */
+    .enter-btn{
+      margin-top:2rem;
+      padding:1rem 3rem;
+      font-size:1.5rem;
+      font-weight:700;
+      color:var(--white);
+      background:linear-gradient(135deg,var(--red) 0%,var(--dark-red) 100%);
+      border:2px solid var(--gold);
+      border-radius:50px;
+      cursor:pointer;
+      transition:all .3s;
+      box-shadow:0 0 20px var(--red);
+    }
+    .enter-btn:hover{
+      background:linear-gradient(135deg,var(--gold) 0%,var(--white) 100%);
+      color:var(--black);
+      transform:scale(1.05);
+    }
+
+    /* زر صوت/صامت */
+    .sound-toggle{
+      position:fixed;
+      top:1rem;
+      right:1rem;
+      background:rgba(0,0,0,.4);
+      border:2px solid var(--gold);
+      color:var(--gold);
+      padding:.5rem .7rem;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:1.2rem;
+      z-index:10;
+      transition:transform .3s;
+    }
+    .sound-toggle:hover{transform:scale(1.1)}
+
+    /* ========== Responsive ========== */
+    @media(max-width:600px){
+      .enter-btn{padding:.8rem 2rem;font-size:1.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- خلفية الفيديو -->
+<video class="video-back" id="bgVideo" autoplay muted loop playsinline>
+  <source src="https://files.catbox.moe/afx0cs.mp4" type="video/mp4">
+  متصفحك لا يدعم تشغيل الفيديو.
+</video>
+
+<!-- طبقة تباين شفافة -->
+<div class="overlay"></div>
+
+<!-- زر صوت / صامت -->
+<button class="sound-toggle" id="sndBtn" title="تشغيل/كتم الصوت">🔇</button>
+
+<!-- المحتوى -->
+<main>
+  <header>
+    <h2>كل عام واليمن بخير</h2>
+    <p>نحتفل بالذكرى السنوية لثورة 26 سبتمبر المجيدة</p>
+  </header>
+
+  <div class="unity-icon">🤝</div>
+
+  <!-- خريطة اليمن المبسطة -->
+  <div class="map-container">
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <path d="M400 50 C500 80 600 150 650 250 C670 350 620 450 550 520 C480 560 380 540 320 480 C270 420 250 340 280 270 C310 200 350 120 400 50 Z" title="اليمن"></path>
+    </svg>
+  </div>
+
+  <button class="enter-btn" onclick="enterSite()">دخول الموقع</button>
+</main>
+
+<script>
+  const vid = document.getElementById('bgVideo');
+  const btn = document.getElementById('sndBtn');
+  let muted = true;
+
+  btn.addEventListener('click', () => {
+    muted = !muted;
+    vid.muted = muted;
+    btn.textContent = muted ? '🔇' : '🔊';
+  });
+
+  function enterSite() {
+    alert('مرحباً بك في موقعنا الاحتفالي بمناسبة 26 سبتمبر!');
+    // window.location.href = "main.html"; // إذا أردت الانتقال لصفحة أخرى
+  }
+</script>
+
+</body>
+</html>
